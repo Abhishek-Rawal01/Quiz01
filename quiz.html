@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+<style>
+  body{
+    background: black;
+    margin:0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:100vh;
+     flex-direction: column; /* stack vertically */
+  gap: 20px;
+  }
+  .place{
+    height:70px;
+    width:280px;
+    background-color: rgb(35, 35, 35);
+    color:aqua;
+    font-weight:bold;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0 5px white;
+    font-family:'Times New Roman', Times, serif;
+    border-radius: 10px;
+  
+    box-shadow: 0 0 20px cyan,0 0 40px magenta;
+  
+  display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.5s ease;
+    cursor:pointer;
+  }
+  .place:hover{
+    transform: scale(1.25);
+  }
+
+
+
+</style>
+</head>
+<body>
+<div class="place">
+  <h1 onclick="intro()">QuizPortal.</h1>
+</div>
+<script>
+  function intro(){
+    window.location.href="quiz1.html";
+  }
+</script>
+</body>
+</html>

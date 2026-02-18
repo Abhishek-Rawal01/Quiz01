@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.quiz-box {
+    background: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+h2 {
+    text-align: center;
+}
+
+.option {
+    display: block;
+    background: #333;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option:hover {
+    background: #444;
+}
+
+.correct {
+    background: green !important;
+}
+
+.wrong {
+    background: red !important;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #007BFF;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Quiz</h2>
+    <div id="question">Question text</div>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    
+const quiz = [
+{
+    question: "Which athlete has won the most Olympic gold medals in a single sport?",
+    options: ["Carl Lewis", "Michael Phelps", "Mark Spitz", "Usain Bolt"],
+    answer: 1
+},
+{
+    question: "Which country won the first FIFA World Cup held outside Europe and the Americas?",
+    options: ["Japan", "South Africa", "New Zealand", "South Korea"],
+    answer: 2
+},
+{
+    question: "In cricket, who holds the record for the fastest double century in Test cricket?",
+    options: ["Virat Kohli", "Nathan Astle", "Brian Lara", "Don Bradman"],
+    answer: 1
+},
+{
+    question: "Which tennis player completed the 'Golden Slam' in a single calendar year?",
+    options: ["Steffi Graf", "Serena Williams", "Roger Federer", "Rod Laver"],
+    answer: 0
+},
+{
+    question: "Which Formula 1 driver has the record for the most consecutive race wins in a single season?",
+    options: ["Lewis Hamilton", "Sebastian Vettel", "Michael Schumacher", "Max Verstappen"],
+    answer: 3
+},
+{
+    question: "Which nation has the highest number of Rugby World Cup titles?",
+    options: ["Australia", "New Zealand", "South Africa", "England"],
+    answer: 1
+},
+{
+    question: "In which year was the first modern Olympic marathon standardized at 42.195 km?",
+    options: ["1896", "1904", "1908", "1920"],
+    answer: 2
+},
+{
+    question: "Who is the only athlete to have played in both a Super Bowl and a World Series?",
+    options: ["Bo Jackson", "Deion Sanders", "Babe Ruth", "Jim Thorpe"],
+    answer: 1
+},
+{
+    question: "Which country invented the sport of badminton?",
+    options: ["China", "India", "England", "Indonesia"],
+    answer: 1
+},
+{
+    question: "Which NFL quarterback holds the record for most career touchdown passes as of 2025?",
+    options: ["Tom Brady", "Drew Brees", "Peyton Manning", "Aaron Rodgers"],
+    answer: 0
+},
+{
+    question: "Which golfer has the record for the lowest single-round score in a major championship?",
+    options: ["Tiger Woods", "Rory McIlroy", "Dustin Johnson", "Branden Grace"],
+    answer: 3
+},
+{
+    question: "Which NBA player scored the most points in a single game?",
+    options: ["Wilt Chamberlain", "Kobe Bryant", "Michael Jordan", "James Harden"],
+    answer: 0
+},
+{
+    question: "Which country has won the most Ice Hockey World Championships?",
+    options: ["USA", "Canada", "Russia", "Sweden"],
+    answer: 1
+},
+{
+    question: "Which Formula 1 circuit hosts the oldest continuously run Grand Prix?",
+    options: ["Monaco", "Silverstone", "Monza", "Spa-Francorchamps"],
+    answer: 2
+},
+{
+    question: "Which swimmer was the first to break the 4-minute barrier in the 400m freestyle in long-course swimming?",
+    options: ["Ian Thorpe", "Michael Phelps", "Sun Yang", "Grant Hackett"],
+    answer: 3
+}
+];
+
+
+
+
+let current = 0;
+
+function loadQuestion() {
+    const q = quiz[current];
+    document.getElementById("question").innerText = q.question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const btn = document.createElement("div");
+        btn.innerText = option;
+        btn.classList.add("option");
+
+        btn.onclick = () => checkAnswer(btn, index);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected, index) {
+    const correctIndex = quiz[current].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach((opt, i) => {
+        opt.onclick = null; // disable clicking again
+
+        if (i === correctIndex) {
+            opt.classList.add("correct");
+        }
+    });
+
+    if (index !== correctIndex) {
+        selected.classList.add("wrong");
+    }
+}
+
+function nextQuestion() {
+    current++;
+    if (current < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+            "<h2>Quiz Completed!</h2>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Quiz Categories</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: #1a1a1a; /* dark background to make glows pop */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.main{
+  display:grid;
+  grid-template-columns: repeat(2, 250px);
+  gap:80px;
+}
+
+/* Container base */
+.container{
+  height:250px;
+  width:250px;
+  border-radius:20px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.4s;
+  overflow:hidden;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* Titles */
+.title{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  text-align:center;
+  padding:12px 0;
+  font-size:22px;
+  font-weight:bold;
+  border-radius:0 0 20px 20px;
+  letter-spacing:1px;
+}
+
+/* Science - Green Neon */
+.science {
+  box-shadow: 0 0 10px #00ff88, 0 0 30px #00ff88, inset 0 0 15px #00ff88;
+}
+.science:hover {
+  transform: translateY(-10px) scale(1.07);
+  box-shadow: 0 0 25px #00ff88, 0 0 60px #00ff88, inset 0 0 20px #00ff88;
+}
+
+/* Math - Red Neon */
+.math {
+  box-shadow: 0 0 10px #ff3b3b, 0 0 30px #ff3b3b, inset 0 0 15px #ff3b3b;
+}
+.math:hover {
+  transform: translateY(-10px) scale(1.07);
+  box-shadow: 0 0 25px #ff3b3b, 0 0 60px #ff3b3b, inset 0 0 20px #ff3b3b;
+}
+
+/* Current Affairs - Blue Neon */
+.current {
+  box-shadow: 0 0 10px #3bafff, 0 0 30px #3bafff, inset 0 0 15px #3bafff;
+}
+.current:hover {
+  transform: translateY(-10px) scale(1.07);
+  box-shadow: 0 0 25px #3bafff, 0 0 60px #3bafff, inset 0 0 20px #3bafff;
+}
+
+/* Sports - Yellow Neon */
+.sports {
+  box-shadow: 0 0 10px #fffa3b, 0 0 30px #fffa3b, inset 0 0 15px #fffa3b;
+}
+.sports:hover {
+  transform: translateY(-10px) scale(1.07);
+  box-shadow: 0 0 25px #fffa3b, 0 0 60px #fffa3b, inset 0 0 20px #fffa3b;
+}
+
+/* Background Images */
+.science{ background-image:url("https://images.unsplash.com/photo-1532094349884-543bc11b234d"); }
+.math{ background-image:url("https://images.unsplash.com/photo-1509228627152-72ae9ae6848d"); }
+.current{ background-image:url("https://images.unsplash.com/photo-1504711434969-e33886168f5c"); }
+.sports{ background-image:url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211"); }
+
+/* Responsive */
+@media(max-width:600px){
+  .main{
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="main">
+  <div class="container science"onclick="q1()">
+    <div class="title">Science</div>
+  </div>
+  <div class="container math"onclick="q3()">
+    <div class="title">Guess Picture</div>
+  </div>
+  <div class="container current">
+    <div class="title">Current Affairs</div>
+  </div>
+  <div class="container sports"onclick="q2()">
+    <div class="title">Sports</div>
+  </div>
+</div>
+<script>
+  function q1(){
+    window.location.href="quiz2.html";
+  }
+    function q2(){
+    window.location.href="quiz3.html";
+  }
+  function q3(){
+    window.location.href="pic.html";
+  }
+</script>
+
+</body>+
+</html>

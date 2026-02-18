@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.quiz-box {
+    background: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+h2 {
+    text-align: center;
+}
+
+.option {
+    display: block;
+    background: #333;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option:hover {
+    background: #444;
+}
+
+.correct {
+    background: green !important;
+}
+
+.wrong {
+    background: red !important;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #007BFF;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Quiz</h2>
+    <div id="question">Question text</div>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    const quiz = [
+{
+    question: "Which fundamental force is responsible for holding the nucleus together?",
+    options: ["Gravitational Force", "Electromagnetic Force", "Strong Nuclear Force", "Weak Nuclear Force"],
+    answer: 2
+},
+{
+    question: "What is the primary mechanism behind superconductivity?",
+    options: ["Photon absorption", "Cooper pair formation", "Magnetic induction", "Electron decay"],
+    answer: 1
+},
+{
+    question: "Which of the following is an example of a chiral molecule?",
+    options: ["Water (H2O)", "Glucose (C6H12O6)", "Ammonia (NH3)", "Methane (CH4)"],
+    answer: 1
+},
+{
+    question: "Which phenomenon explains the bending of light when passing near a massive object?",
+    options: ["Refraction", "Diffraction", "Gravitational Lensing", "Total Internal Reflection"],
+    answer: 2
+},
+{
+    question: "The half-life of a radioactive isotope is independent of:",
+    options: ["Temperature", "Pressure", "Chemical state", "All of the above"],
+    answer: 3
+},
+{
+    question: "Which of these is the most abundant element in the universe by mass?",
+    options: ["Oxygen", "Hydrogen", "Carbon", "Helium"],
+    answer: 1
+},
+{
+    question: "Which quantum number determines the orientation of an orbital in space?",
+    options: ["Principal quantum number (n)", "Azimuthal quantum number (l)", "Magnetic quantum number (m)", "Spin quantum number (s)"],
+    answer: 2
+},
+{
+    question: "Which law explains why planets sweep equal areas in equal time around the Sun?",
+    options: ["Newton’s First Law", "Kepler’s Second Law", "Kepler’s Third Law", "Hooke’s Law"],
+    answer: 1
+},
+{
+    question: "Which organelle is responsible for apoptosis in eukaryotic cells?",
+    options: ["Mitochondria", "Lysosome", "Nucleus", "Golgi apparatus"],
+    answer: 0
+},
+{
+    question: "Which type of bond results from delocalized electrons over a lattice?",
+    options: ["Covalent Bond", "Ionic Bond", "Metallic Bond", "Hydrogen Bond"],
+    answer: 2
+},
+{
+    question: "In an endothermic reaction, which statement is true?",
+    options: ["ΔH < 0, heat released", "ΔH > 0, heat absorbed", "ΔG < 0, reaction is spontaneous", "ΔH = 0, no heat change"],
+    answer: 1
+},
+{
+    question: "Which particle is exchanged in the weak nuclear force?",
+    options: ["Photon", "Gluon", "W and Z bosons", "Graviton"],
+    answer: 2
+},
+{
+    question: "Which of the following processes is NOT involved in the carbon cycle?",
+    options: ["Photosynthesis", "Respiration", "Transpiration", "Combustion"],
+    answer: 2
+},
+{
+    question: "Which of these materials exhibits quantum tunneling at macroscopic scales?",
+    options: ["Superfluid Helium", "Diamond", "Iron", "Graphite"],
+    answer: 0
+},
+{
+    question: "Which branch of physics studies systems far from equilibrium?",
+    options: ["Classical Mechanics", "Thermodynamics", "Non-equilibrium Statistical Mechanics", "Quantum Mechanics"],
+    answer: 2
+}
+];
+
+
+
+let current = 0;
+
+function loadQuestion() {
+    const q = quiz[current];
+    document.getElementById("question").innerText = q.question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const btn = document.createElement("div");
+        btn.innerText = option;
+        btn.classList.add("option");
+
+        btn.onclick = () => checkAnswer(btn, index);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected, index) {
+    const correctIndex = quiz[current].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach((opt, i) => {
+        opt.onclick = null; // disable clicking again
+
+        if (i === correctIndex) {
+            opt.classList.add("correct");
+        }
+    });
+
+    if (index !== correctIndex) {
+        selected.classList.add("wrong");
+    }
+}
+
+function nextQuestion() {
+    current++;
+    if (current < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+            "<h2>Quiz Completed!</h2>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

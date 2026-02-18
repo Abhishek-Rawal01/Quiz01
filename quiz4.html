@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.quiz-box {
+    background: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+h2 {
+    text-align: center;
+}
+
+.option {
+    display: block;
+    background: #333;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option:hover {
+    background: #444;
+}
+
+.correct {
+    background: green !important;
+}
+
+.wrong {
+    background: red !important;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #007BFF;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Quiz</h2>
+    <div id="question">Question text</div>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    
+const quiz = [
+{
+    question: "Which country is hosting the Winter Olympics 2026?",
+    options: ["Japan", "Italy", "Canada", "Norway"],
+    answer: "Italy"
+},
+{
+    question: "Who is the current Secretary-General of the United Nations (2026)?",
+    options: ["Ban Ki-moon", "Antonio Guterres", "Tedros Adhanom", "Kristalina Georgieva"],
+    answer: "Antonio Guterres"
+},
+{
+    question: "Which technology company is leading the global AI race in 2025–26?",
+    options: ["Nokia", "NVIDIA", "Intel", "IBM"],
+    answer: "NVIDIA"
+},
+{
+    question: "Which global climate conference is scheduled to be held in Brazil in 2025?",
+    options: ["COP28", "COP29", "COP30", "COP31"],
+    answer: "COP30"
+},
+{
+    question: "Which organization conducts the World Economic Forum meeting every year?",
+    options: ["IMF", "United Nations", "World Economic Forum", "World Bank"],
+    answer: "World Economic Forum"
+},
+{
+    question: "Which country recently expanded the BRICS group in 2025?",
+    options: ["Argentina", "Saudi Arabia", "Spain", "Turkey"],
+    answer: "Saudi Arabia"
+},
+{
+    question: "Which sport event will be hosted in Los Angeles in 2028?",
+    options: ["FIFA World Cup", "Olympics", "Asian Games", "Commonwealth Games"],
+    answer: "Olympics"
+},
+{
+    question: "Which company launched the advanced AI model series in 2025?",
+    options: ["Google", "OpenAI", "Meta", "Amazon"],
+    answer: "OpenAI"
+},
+{
+    question: "Which country recently introduced nationwide Central Bank Digital Currency (CBDC)?",
+    options: ["China", "Brazil", "Nepal", "Germany"],
+    answer: "China"
+},
+{
+    question: "Where is the World Economic Forum Annual Meeting held?",
+    options: ["Geneva", "Davos", "New York", "Paris"],
+    answer: "Davos"
+},
+{
+    question: "Which country won the ICC Cricket World Cup 2023 (recent major cricket current affair)?",
+    options: ["India", "Australia", "England", "New Zealand"],
+    answer: "Australia"
+},
+{
+    question: "Which organization released global AI safety guidelines in recent years?",
+    options: ["WHO", "UNESCO", "FIFA", "NATO"],
+    answer: "UNESCO"
+},
+{
+    question: "Which country is leading the world in renewable energy expansion recently?",
+    options: ["USA", "China", "UK", "France"],
+    answer: "China"
+},
+{
+    question: "Which mission aims to return humans to the Moon under NASA?",
+    options: ["Apollo II", "Artemis", "Voyager", "Orion-X"],
+    answer: "Artemis"
+},
+{
+    question: "Which country is hosting the FIFA World Cup 2026?",
+    options: ["USA, Canada & Mexico", "Qatar", "England", "Brazil"],
+    answer: "USA, Canada & Mexico"
+}
+];
+
+
+
+
+let current = 0;
+
+function loadQuestion() {
+    const q = quiz[current];
+    document.getElementById("question").innerText = q.question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const btn = document.createElement("div");
+        btn.innerText = option;
+        btn.classList.add("option");
+
+        btn.onclick = () => checkAnswer(btn, index);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected, index) {
+    const correctIndex = quiz[current].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach((opt, i) => {
+        opt.onclick = null; // disable clicking again
+
+        if (i === correctIndex) {
+            opt.classList.add("correct");
+        }
+    });
+
+    if (index !== correctIndex) {
+        selected.classList.add("wrong");
+    }
+}
+
+function nextQuestion() {
+    current++;
+    if (current < quiz.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+            "<h2>Quiz Completed!</h2>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
